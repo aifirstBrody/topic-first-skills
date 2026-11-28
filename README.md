@@ -7,12 +7,29 @@ Discover and evaluate agent skills against a specific job—not popularity.
 2. Define the topic, concrete task, expected output, constraints, and acceptance checks.
 3. Search existing local skills first, then original upstream repositories.
 4. Inspect candidates without executing their code. Record evidence and unresolved gaps.
-5. Score each candidate **for that particular task** with `python3 scripts/rank.py your-review.json`.
+5. For consequential or competing choices, score each candidate **for that particular task** with `python3 scripts/rank.py your-review.json`. For one obvious low-risk choice, a brief evidence-backed judgment suffices; all safety and adoption gates still apply.
 6. Task-test a shortlist in isolation before adoption. Do not auto-install.
 
 No dependencies beyond Python 3. Run tests: `python3 -m unittest discover -s tests -v`.
 Demo: `python3 scripts/rank.py examples/synthetic-review.json`.
 The demo is synthetic test data, not a real skill recommendation.
+
+## Standalone package
+Copy the entire `skills/topic-first-discovery/` folder into your agent's skill directory.
+It includes SKILL.md, `scripts/rank.py`, `references/rubric.md`, and
+`synthetic-review.json`; no repository-root files or third-party dependencies are needed.
+From the copied folder run:
+
+```sh
+python3 scripts/rank.py synthetic-review.json
+# After creating a task-specific review:
+python3 scripts/rank.py your-review.json
+```
+
+Paths in SKILL.md are relative to that folder. The root `scripts/rank.py` is a
+compatibility wrapper around the packaged canonical scorer; regression tests compare
+its demo output with an isolated copy of only the skill folder. The root example
+and packaged demo are checked for equality. Neither demo constitutes a real review.
 
 ## Rating model
 Each dimension is 0–5, supported by evidence; missing evidence receives zero.

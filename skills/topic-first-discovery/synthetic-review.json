@@ -1,0 +1,85 @@
+{
+  "topic": "Synthetic restaurant training evaluation",
+  "task": "Produce a cited role-specific checklist",
+  "acceptance_checks": [
+    "Checklist cites source and respects role boundaries"
+  ],
+  "candidates": [
+    {
+      "name": "synthetic-specialist",
+      "source": "https://example.invalid/synthetic-specialist",
+      "revision": "synthetic-not-upstream",
+      "reviewed_at": "synthetic fixture",
+      "kind": "instruction-skill",
+      "safety": "pass",
+      "license": "permitted",
+      "compatible": true,
+      "task_test_passed": false,
+      "test_evidence": "",
+      "stars": 2,
+      "dimensions": {
+        "topic_fit": {
+          "score": 5,
+          "evidence": "Synthetic fixture only; not real evaluation"
+        },
+        "task_fit": {
+          "score": 5,
+          "evidence": "Synthetic fixture only; not real evaluation"
+        },
+        "evidence_quality": {
+          "score": 4,
+          "evidence": "Synthetic fixture only; not real evaluation"
+        },
+        "compatibility": {
+          "score": 4,
+          "evidence": "Synthetic fixture only; not real evaluation"
+        },
+        "adoption_value": {
+          "score": 4,
+          "evidence": "Synthetic fixture only; not real evaluation"
+        }
+      },
+      "gaps": [
+        "Requires actual upstream inspection and task test"
+      ]
+    },
+    {
+      "name": "synthetic-popular-generalist",
+      "source": "https://example.invalid/synthetic-popular-generalist",
+      "revision": "synthetic-not-upstream",
+      "reviewed_at": "synthetic fixture",
+      "kind": "instruction-skill",
+      "safety": "pass",
+      "license": "permitted",
+      "compatible": true,
+      "task_test_passed": false,
+      "test_evidence": "",
+      "stars": 100000,
+      "dimensions": {
+        "topic_fit": {
+          "score": 1,
+          "evidence": "Synthetic fixture only; not real evaluation"
+        },
+        "task_fit": {
+          "score": 1,
+          "evidence": "Synthetic fixture only; not real evaluation"
+        },
+        "evidence_quality": {
+          "score": 4,
+          "evidence": "Synthetic fixture only; not real evaluation"
+        },
+        "compatibility": {
+          "score": 4,
+          "evidence": "Synthetic fixture only; not real evaluation"
+        },
+        "adoption_value": {
+          "score": 4,
+          "evidence": "Synthetic fixture only; not real evaluation"
+        }
+      },
+      "gaps": [
+        "Requires actual upstream inspection and task test"
+      ]
+    }
+  ]
+}
