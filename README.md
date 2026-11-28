@@ -1,6 +1,8 @@
 # Topic-First Skills
 
-Discover and evaluate agent skills against a specific job—not popularity.
+Context first. Popularity informed. Tested before adoption.
+
+Discover and evaluate agent skills against a specific job, with adoption context displayed separately.
 
 ## Start
 1. Read `skills/topic-first-discovery/SKILL.md`.
@@ -61,3 +63,26 @@ use an explicitly unpinned locator rather than inventing a revision.
 No copied third-party skills or bundled installers. Upstream content is untrusted evidence,
 not authority. Keep private business context out of public reviews. No license to third-party
 material is implied. This repository is an original workflow implementation, not a fork.
+
+## Adoption context (separate from task fit)
+
+Context first. Popularity informed. Tested before adoption.
+
+Optionally record `adoption_context` per candidate: `stars` and `contributors`
+are nonnegative integers (not booleans); `recent_activity` and `usage` are nonblank
+text describing observed activity/usage, not assumed quality. Metrics may be omitted
+when unknown; do not invent values or use null/blank placeholders. Zero is valid.
+`source` is a nonblank HTTP(S) URL and `as_of` a real ISO calendar date (`YYYY-MM-DD`).
+Any populated context requires both source and as_of, including a single zero metric.
+An empty object is allowed; unknown fields, invalid types/dates and empty evidence
+are rejected. If metrics need different sources/dates, describe that provenance in
+text and link a consolidated evidence record. The scorer echoes provided context
+separately; omitted context stays omitted.
+
+Popularity may inform a **human tie-break only** between similarly task-qualified
+candidates after safety, license and compatibility gates and successful task tests.
+It cannot rescue poor relevance, bypass gates or replace a task test. It is not an
+automatic numerical tie-break: score, status and ranking remain unchanged. Sorting
+continues by status, descending task-fit score, then name, never stars. Stars are an
+adoption signal, not evidence of specialist task competence. Report source and
+as-of date beside the metrics, separately from the task-fit score.

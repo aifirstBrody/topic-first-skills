@@ -2,6 +2,31 @@
 import json
 import math
 import sys
+from datetime import date
+from urllib.parse import urlsplit
+
+
+def validate_adoption_context(context):
+    """Validate display-only provenance and metrics; never feed task scoring."""
+    require_object(context, "adoption_context")
+    allowed = {"stars", "contributors", "recent_activity", "usage", "source", "as_of"}
+    if set(context) - allowed:
+        raise ValueError("Unknown adoption_context field")
+    for key in ("stars", "contributors"):
+        if key in context and (type(context[key]) is not int or context[key] < 0):
+            raise ValueError("adoption_context " + key + " must be a nonnegative integer")
+    for key in ("recent_activity", "usage", "source", "as_of"):
+        if key in context and (not isinstance(context[key], str) or not context[key].strip()):
+            raise ValueError("adoption_context " + key + " must be a nonblank string")
+    if context:
+        if "source" not in context or "as_of" not in context:
+            raise ValueError("Populated adoption_context requires source and as_of")
+        url = urlsplit(context["source"])
+        if url.scheme not in ("http", "https") or not url.hostname or any(ch.isspace() for ch in context["source"]):
+            raise ValueError("adoption_context source must be an HTTP(S) URL")
+        stamp = context["as_of"]
+        if date.fromisoformat(stamp).isoformat() != stamp:
+            raise ValueError("adoption_context as_of must be an ISO date YYYY-MM-DD")
 
 WEIGHTS = {"topic_fit": 30, "task_fit": 25, "evidence_quality": 20,
            "compatibility": 15, "adoption_value": 10}
@@ -61,10 +86,14 @@ def evaluate(c):
         status = "shortlist"
     else:
         status = "defer"
-    return {"name": c["name"], "score": total, "status": status,
-            "source": c["source"], "revision": c["revision"],
-            "effective_dimensions": scores, "task_test_verified_by_record": tested,
-            "gaps": c.get("gaps", [])}
+    result = {"name": c["name"], "score": total, "status": status,
+              "source": c["source"], "revision": c["revision"],
+              "effective_dimensions": scores, "task_test_verified_by_record": tested,
+              "gaps": c.get("gaps", [])}
+    if "adoption_context" in c:
+        validate_adoption_context(c["adoption_context"])
+        result["adoption_context"] = dict(c["adoption_context"])
+    return result
 
 def rank(review):
     require_object(review, "review")

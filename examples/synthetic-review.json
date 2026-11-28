@@ -16,7 +16,6 @@
       "compatible": true,
       "task_test_passed": false,
       "test_evidence": "",
-      "stars": 2,
       "dimensions": {
         "topic_fit": {
           "score": 5,
@@ -41,7 +40,15 @@
       },
       "gaps": [
         "Requires actual upstream inspection and task test"
-      ]
+      ],
+      "adoption_context": {
+        "stars": 2,
+        "contributors": 2,
+        "recent_activity": "Synthetic fixture: activity observed; not real upstream data",
+        "usage": "Synthetic fixture only; no real usage claim",
+        "source": "https://example.invalid/synthetic-specialist",
+        "as_of": "2026-11-28"
+      }
     },
     {
       "name": "synthetic-popular-generalist",
@@ -54,7 +61,6 @@
       "compatible": true,
       "task_test_passed": false,
       "test_evidence": "",
-      "stars": 100000,
       "dimensions": {
         "topic_fit": {
           "score": 1,
@@ -79,7 +85,15 @@
       },
       "gaps": [
         "Requires actual upstream inspection and task test"
-      ]
+      ],
+      "adoption_context": {
+        "stars": 100000,
+        "contributors": 2,
+        "recent_activity": "Synthetic fixture: activity observed; not real upstream data",
+        "usage": "Synthetic fixture only; no real usage claim",
+        "source": "https://example.invalid/synthetic-popular-generalist",
+        "as_of": "2026-11-28"
+      }
     }
   ]
 }

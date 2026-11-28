@@ -39,3 +39,26 @@ Omitted dimensions/scores/evidence receive zero. test_evidence must be a string 
 supplied; missing or blank evidence cannot verify a task test. Optional gaps is a
 list of nonblank strings. Null, list or object evidence is invalid, not proof.
 Use exact inspected source/revision where available; label unpinned locators honestly.
+
+## Adoption context (separate from task fit)
+
+Context first. Popularity informed. Tested before adoption.
+
+Optionally record `adoption_context` per candidate: `stars` and `contributors`
+are nonnegative integers (not booleans); `recent_activity` and `usage` are nonblank
+text describing observed activity/usage, not assumed quality. Metrics may be omitted
+when unknown; do not invent values or use null/blank placeholders. Zero is valid.
+`source` is a nonblank HTTP(S) URL and `as_of` a real ISO calendar date (`YYYY-MM-DD`).
+Any populated context requires both source and as_of, including a single zero metric.
+An empty object is allowed; unknown fields, invalid types/dates and empty evidence
+are rejected. If metrics need different sources/dates, describe that provenance in
+text and link a consolidated evidence record. The scorer echoes provided context
+separately; omitted context stays omitted.
+
+Popularity may inform a **human tie-break only** between similarly task-qualified
+candidates after safety, license and compatibility gates and successful task tests.
+It cannot rescue poor relevance, bypass gates or replace a task test. It is not an
+automatic numerical tie-break: score, status and ranking remain unchanged. Sorting
+continues by status, descending task-fit score, then name, never stars. Stars are an
+adoption signal, not evidence of specialist task competence. Report source and
+as-of date beside the metrics, separately from the task-fit score.
